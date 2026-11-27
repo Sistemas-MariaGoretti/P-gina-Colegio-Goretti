@@ -32,6 +32,18 @@ function handleImageError(img) {
   };
 }
 
+// Si una imagen no carga (por ejemplo, fotos antiguas guardadas en Cloudinary),
+// muestra el logo del colegio en lugar del ícono de imagen rota
+document.addEventListener('error', function (e) {
+  const img = e.target;
+  if (!img || img.tagName !== 'IMG' || img.dataset.respaldo) return;
+  img.dataset.respaldo = '1';
+  img.src = 'imagenes/logo-iem.png';
+  img.style.objectFit = 'contain';
+  img.style.backgroundColor = '#f1f5f9';
+  img.style.padding = '1.5rem';
+}, true);
+
 // Devuelve una ruta de imagen segura para poner en el HTML;
 // si no hay imagen o no es válida, usa el logo del colegio
 function urlImagen(url) {
